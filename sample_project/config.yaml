@@ -1,0 +1,29 @@
+# config.yaml — Sample application configuration
+# This file contains cryptographic references in a config context.
+
+security:
+  encryption:
+    algorithm: AES-256
+    mode: GCM
+    key_rotation_days: 90
+
+  hashing:
+    password_hash: bcrypt
+    data_integrity: SHA-256
+
+  tls:
+    min_version: "1.2"
+    cipher_suites:
+      - TLS_AES_256_GCM_SHA384
+      - TLS_CHACHA20_POLY1305_SHA256
+    client_cert: true
+
+  legacy:
+    # WARNING: SHA-1 is deprecated — migrate to SHA-256
+    old_checksum_algo: SHA-1
+    # WARNING: MD5 is broken — do not use for security
+    legacy_hash: MD5
+
+  key_management:
+    asymmetric: RSA-2048
+    signing: ECDSA

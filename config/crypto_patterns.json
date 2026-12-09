@@ -1,0 +1,169 @@
+{
+  "patterns": [
+    {
+      "algorithm": "RSA",
+      "category": "Asymmetric Encryption",
+      "regex_patterns": [
+        "\\bRSA[-_]?(1024|2048|3072|4096)\\b",
+        "\\brsa[-_]?(1024|2048|3072|4096)\\b",
+        "\\bRSA\\b"
+      ],
+      "key_sizes": [1024, 2048, 3072, 4096],
+      "api_patterns": ["rsa.generate_private_key", "RSA.generate", "RSA.import_key"]
+    },
+    {
+      "algorithm": "ECDSA",
+      "category": "Digital Signature",
+      "regex_patterns": ["\\bECDSA\\b", "\\bSECP256R1\\b", "\\bSECP384R1\\b"],
+      "key_sizes": [],
+      "api_patterns": ["ec.generate_private_key", "ec.ECDSA", "ec.SECP256R1", "ec.SECP384R1"]
+    },
+    {
+      "algorithm": "ECDH",
+      "category": "Key Exchange",
+      "regex_patterns": ["\\bECDH\\b"],
+      "key_sizes": [],
+      "api_patterns": ["ec.ECDH", "ECDH()"]
+    },
+    {
+      "algorithm": "Ed25519",
+      "category": "Digital Signature",
+      "regex_patterns": ["\\bEd25519\\b"],
+      "key_sizes": [],
+      "api_patterns": ["Ed25519PrivateKey.generate"]
+    },
+    {
+      "algorithm": "DH",
+      "category": "Key Exchange",
+      "regex_patterns": ["\\bDiffie[-\\s]?Hellman\\b", "\\bdh\\.generate_parameters\\b"],
+      "key_sizes": [],
+      "api_patterns": ["dh.generate_parameters"]
+    },
+    {
+      "algorithm": "AES-128",
+      "category": "Symmetric Encryption",
+      "regex_patterns": ["\\bAES[-_]?128\\b"],
+      "key_sizes": [128],
+      "api_patterns": []
+    },
+    {
+      "algorithm": "AES-192",
+      "category": "Symmetric Encryption",
+      "regex_patterns": ["\\bAES[-_]?192\\b"],
+      "key_sizes": [192],
+      "api_patterns": []
+    },
+    {
+      "algorithm": "AES-256",
+      "category": "Symmetric Encryption",
+      "regex_patterns": ["\\bAES[-_]?256\\b", "\\bFernet\\b"],
+      "key_sizes": [256],
+      "api_patterns": ["AES.new", "algorithms.AES", "Fernet"]
+    },
+    {
+      "algorithm": "AES",
+      "category": "Symmetric Encryption",
+      "regex_patterns": ["\\bAES\\b"],
+      "key_sizes": [],
+      "api_patterns": ["AES.new", "algorithms.AES"]
+    },
+    {
+      "algorithm": "DES",
+      "category": "Symmetric Encryption",
+      "regex_patterns": ["(?<![A-Za-z])DES(?![A-Za-z3])"],
+      "key_sizes": [56],
+      "api_patterns": ["DES.new"]
+    },
+    {
+      "algorithm": "3DES",
+      "category": "Symmetric Encryption",
+      "regex_patterns": ["\\b3DES\\b", "\\bTriple[-\\s]?DES\\b", "\\bDESede\\b"],
+      "key_sizes": [168],
+      "api_patterns": ["DES3.new", "algorithms.TripleDES"]
+    },
+    {
+      "algorithm": "SHA-1",
+      "category": "Hash",
+      "regex_patterns": ["\\bSHA[-_]?1\\b", "\\bsha1\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hashlib.sha1", "hashes.SHA1"]
+    },
+    {
+      "algorithm": "SHA-256",
+      "category": "Hash",
+      "regex_patterns": ["\\bSHA[-_]?256\\b", "\\bsha256\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hashlib.sha256", "hashes.SHA256"]
+    },
+    {
+      "algorithm": "SHA-384",
+      "category": "Hash",
+      "regex_patterns": ["\\bSHA[-_]?384\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hashlib.sha384"]
+    },
+    {
+      "algorithm": "SHA-512",
+      "category": "Hash",
+      "regex_patterns": ["\\bSHA[-_]?512\\b", "\\bsha512\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hashlib.sha512"]
+    },
+    {
+      "algorithm": "MD5",
+      "category": "Hash",
+      "regex_patterns": ["\\bMD5\\b", "\\bmd5\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hashlib.md5", "MD5.new"]
+    },
+    {
+      "algorithm": "HMAC",
+      "category": "MAC",
+      "regex_patterns": ["\\bHMAC\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hmac.new", "hmac.HMAC"]
+    },
+    {
+      "algorithm": "PBKDF2",
+      "category": "KDF",
+      "regex_patterns": ["\\bPBKDF2\\b"],
+      "key_sizes": [],
+      "api_patterns": ["PBKDF2HMAC", "pbkdf2_hmac"]
+    },
+    {
+      "algorithm": "bcrypt",
+      "category": "KDF",
+      "regex_patterns": ["\\bbcrypt\\b"],
+      "key_sizes": [],
+      "api_patterns": ["bcrypt.hashpw", "bcrypt.gensalt"]
+    },
+    {
+      "algorithm": "scrypt",
+      "category": "KDF",
+      "regex_patterns": ["\\bscrypt\\b"],
+      "key_sizes": [],
+      "api_patterns": ["hashlib.scrypt"]
+    },
+    {
+      "algorithm": "Argon2",
+      "category": "KDF",
+      "regex_patterns": ["\\bArgon2\\b", "\\bargon2\\b"],
+      "key_sizes": [],
+      "api_patterns": ["argon2.PasswordHasher"]
+    },
+    {
+      "algorithm": "SSLv3",
+      "category": "Protocol",
+      "regex_patterns": ["\\bSSLv3\\b", "\\bSSLv2\\b"],
+      "key_sizes": [],
+      "api_patterns": ["ssl.PROTOCOL_SSLv3", "ssl.PROTOCOL_SSLv2"]
+    },
+    {
+      "algorithm": "TLS",
+      "category": "Protocol",
+      "regex_patterns": ["\\bTLS\\b", "\\bSSL\\b", "\\bHTTPS\\b"],
+      "key_sizes": [],
+      "api_patterns": ["ssl.create_default_context", "ssl.wrap_socket"]
+    }
+  ]
+}
