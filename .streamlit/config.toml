@@ -1,0 +1,14 @@
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "dark"
+primaryColor = "#526A88"
+backgroundColor = "#141F2E"
+secondaryBackgroundColor = "#1B2A3E"
+textColor = "#FFFFFF"
+borderColor = "rgba(82, 106, 136, 0.35)"
+dataframeHeaderBackgroundColor = "#1B2A3E"
+font = "'Kulim Park', -apple-system, BlinkMacSystemFont, sans-serif"
+codeFont = "'SF Mono', 'Fira Code', Consolas, monospace"
